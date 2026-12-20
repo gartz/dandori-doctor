@@ -1,0 +1,15 @@
+# Canary lane of gartz/dandori-doctor (H3 step 3b, 2026-12-20).
+# It runs only on pool K (host: ci-repos) of the dandori1 CI server,
+# and it proves that a push or a PR starts a pipeline there.
+# No secret, no volume, no privileged step.
+when:
+  - event: [push, pull_request]
+
+labels:
+  host: ci-repos
+
+steps:
+  canary:
+    image: alpine:3.20
+    commands:
+      - echo "dandori1 canary"
